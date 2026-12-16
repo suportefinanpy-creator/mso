@@ -1,0 +1,14 @@
+.git
+.env
+.env.*
+**/.env
+**/.env.*
+**/node_modules
+**/bin
+**/obj
+**/dist
+**/*.db
+**/*.db-shm
+**/*.db-wal
+**/npm-debug.log*
+**/coverage

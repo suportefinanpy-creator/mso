@@ -1,0 +1,19 @@
+@baseUrl = http://localhost:5000
+@token = cole-seu-access-token
+
+### Consultar perfil
+GET {{baseUrl}}/api/account/profile
+Authorization: Bearer {{token}}
+
+### Atualizar nome do perfil
+PATCH {{baseUrl}}/api/account/profile
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "name": "Nome atualizado"
+}
+
+### Exportar dados do titular e do negócio
+GET {{baseUrl}}/api/account/export
+Authorization: Bearer {{token}}

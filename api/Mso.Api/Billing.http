@@ -1,0 +1,34 @@
+@baseUrl = http://localhost:5000
+@accessToken = replace-with-a-local-access-token
+
+### Consultar perfil e status da assinatura
+GET {{baseUrl}}/api/account/profile
+Authorization: Bearer {{accessToken}}
+
+### Criar ou retomar uma assinatura mensal
+POST {{baseUrl}}/api/billing/subscription
+Authorization: Bearer {{accessToken}}
+Content-Type: application/json
+
+{
+  "plan": "Plus",
+  "cycle": "Monthly"
+}
+
+### Cancelar a assinatura atual
+POST {{baseUrl}}/api/billing/cancel
+Authorization: Bearer {{accessToken}}
+
+### O webhook rejeita uma assinatura inválida (esperado: 401)
+POST {{baseUrl}}/api/billing/webhook?data.id=123456&type=subscription_preapproval
+Content-Type: application/json
+x-request-id: invalid-signature-test
+x-signature: ts=0,v1=invalid
+
+{
+  "id": 123456,
+  "type": "subscription_preapproval",
+  "data": {
+    "id": "123456"
+  }
+}

@@ -1,0 +1,7 @@
+@baseUrl = http://localhost:5000
+
+### Verificar se a API está em execução
+GET {{baseUrl}}/health
+
+### Verificar se a API está pronta para operar com o banco
+GET {{baseUrl}}/ready
